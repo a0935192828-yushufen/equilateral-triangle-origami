@@ -205,26 +205,6 @@
       border-color: #a5b4fc;
     }
 
-    .cross-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: #f0fdfa;
-      color: #0f766e;
-      border: 1px solid #99f6e4;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-    .cross-link-btn:hover {
-      background: #ccfbf1;
-      border-color: #2dd4bf;
-    }
-
     .reveal-proof-btn {
       display: none;
       width: 100%;
@@ -1412,7 +1392,7 @@
         </div>
       </div>
 
-      <!-- 五大功能分頁 + 教學模式 + 音效 + 跨站連結 -->
+      <!-- 五大功能分頁 + 教學模式 + 音效 -->
       <nav class="tab-bar" role="tablist">
         <button id="tab-btn-1" class="tab-btn active" onclick="switchTab(1)">① 底邊正△摺紙</button>
         <button id="tab-btn-2" class="tab-btn" onclick="switchTab(2)">② 最大正△摺紙</button>
@@ -1421,7 +1401,6 @@
         <button id="tab-btn-4" class="tab-btn" onclick="switchTab(4)">⑤ 課堂學習單</button>
         <button id="teach-mode-btn" type="button" class="teach-mode-btn theory-on" onclick="toggleTeachMode()" title="切換「先純操作怎麼摺」或「完整原理證明」">💡 模式：完整原理</button>
         <button id="sfx-toggle-btn" type="button" class="tab-btn" onclick="toggleSfx()" title="開啟或關閉摺紙音效" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;">🔊 音效：開</button>
-        <a class="cross-link-btn" href="https://a0935192828-yushufen.github.io/conic-origami/" target="_blank" rel="noopener" title="前往圓錐曲線摺紙互動教學網">📐 圓錐曲線摺紙 ↗</a>
       </nav>
     </div>
   </header>
