@@ -163,28 +163,92 @@
       color: var(--text-muted);
     }
 
-    .domain-tags {
+    .domain-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
       margin-top: 4px;
     }
 
-    .domain-tag {
-      display: inline-flex;
-      align-items: center;
+    .domain-pill {
       font-size: 0.66rem;
-      font-weight: 800;
-      padding: 1px 7px;
+      font-weight: 700;
+      padding: 1.5px 7px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
-      border: 1px solid transparent;
+    }
+    .domain-pill.euclid { background: #eef2ff; color: #4338ca; }
+    .domain-pill.trig   { background: #fef3c7; color: #b45309; }
+    .domain-pill.alg    { background: #d1fae5; color: #047857; }
+    .domain-pill.space  { background: #ffe4e6; color: #be123c; }
+
+    .teach-mode-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .teach-mode-btn.pure-on {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #f59e0b;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.22);
+    }
+    .teach-mode-btn.theory-on {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #a5b4fc;
     }
 
-    .domain-tag.geo { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-    .domain-tag.trig { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-    .domain-tag.alg { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-    .domain-tag.space { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+    .cross-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .cross-link-btn:hover {
+      background: #ccfbf1;
+      border-color: #2dd4bf;
+    }
+
+    .reveal-proof-btn {
+      display: none;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+      transition: opacity 0.15s ease;
+    }
+    .reveal-proof-btn:hover { opacity: 0.92; }
+
+    body.pure-fold-mode .math-callout,
+    body.pure-fold-mode #m3-proof-card {
+      display: none !important;
+    }
+    body.pure-fold-mode .reveal-proof-btn {
+      display: block;
+    }
 
     .tab-bar {
       display: grid;
@@ -373,30 +437,25 @@
       position: relative;
       width: 100%;
       max-width: 340px;
+      aspect-ratio: 1 / 1;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-bottom: none;
       border-radius: 16px 16px 0 0;
-      padding: 6px 6px 8px;
+      padding: 6px;
       box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      row-gap: 7px;
-      align-items: center;
     }
 
     @media (min-width: 640px) {
       .canvas-box {
         max-width: 430px;
-        padding: 10px 10px 8px;
+        padding: 10px;
       }
     }
 
     .canvas-box canvas {
-      grid-column: 1 / -1;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      height: auto;
+      height: 100%;
       display: block;
       border-radius: 10px;
       background: radial-gradient(circle at 50% 42%, #f7f8f3 0%, #eaeee6 100%);
@@ -410,8 +469,8 @@
 
     .drag-hint-pill {
       position: absolute;
-      left: 14px;
-      top: 14px;
+      left: 10px;
+      top: 10px;
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid #cbd5e1;
       color: #475569;
@@ -424,23 +483,19 @@
     }
 
     .view-reset-fab {
-      position: static;
-      grid-column: 1;
-      justify-self: start;
-      background: #f8fafc;
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid #cbd5e1;
       color: #1e293b;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 9px;
       cursor: pointer;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
       transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .view-reset-fab:hover {
-      background: #f1f5f9;
     }
 
     .view-reset-fab:active {
@@ -448,23 +503,19 @@
     }
 
     .quick-replay-fab {
-      position: static;
-      grid-column: 3;
-      justify-self: end;
-      background: #f8fafc;
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid #cbd5e1;
       color: #1e293b;
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 9px;
       cursor: pointer;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
       transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .quick-replay-fab:hover {
-      background: #f1f5f9;
     }
 
     .quick-replay-fab:active {
@@ -1352,23 +1403,25 @@
         <div class="brand-title">
           <h1>正方形中摺出正△與最大正△</h1>
           <p>雙摺法動態模擬 × 幾何極值探索 × 課堂互動學習單</p>
-          <div class="domain-tags" aria-label="涵蓋數學領域">
-            <span class="domain-tag geo">歐氏幾何</span>
-            <span class="domain-tag trig">三角函數</span>
-            <span class="domain-tag alg">代數與極值</span>
-            <span class="domain-tag space">空間變換</span>
+          <div class="domain-badges" aria-label="涵蓋數學領域">
+            <span class="domain-pill euclid">歐氏幾何</span>
+            <span class="domain-pill trig">三角函數</span>
+            <span class="domain-pill alg">代數與極值</span>
+            <span class="domain-pill space">空間變換</span>
           </div>
         </div>
       </div>
 
-      <!-- 五大功能分頁 -->
+      <!-- 五大功能分頁 + 教學模式 + 音效 + 跨站連結 -->
       <nav class="tab-bar" role="tablist">
         <button id="tab-btn-1" class="tab-btn active" onclick="switchTab(1)">① 底邊正△摺紙</button>
         <button id="tab-btn-2" class="tab-btn" onclick="switchTab(2)">② 最大正△摺紙</button>
         <button id="tab-btn-3" class="tab-btn" onclick="switchTab(3)">③ 雙法比較探索</button>
         <button id="tab-btn-5" class="tab-btn" onclick="switchTab(5)">④ 延伸：最大正六邊形</button>
         <button id="tab-btn-4" class="tab-btn" onclick="switchTab(4)">⑤ 課堂學習單</button>
+        <button id="teach-mode-btn" type="button" class="teach-mode-btn theory-on" onclick="toggleTeachMode()" title="切換「先純操作怎麼摺」或「完整原理證明」">💡 模式：完整原理</button>
         <button id="sfx-toggle-btn" type="button" class="tab-btn" onclick="toggleSfx()" title="開啟或關閉摺紙音效" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;">🔊 音效：開</button>
+        <a class="cross-link-btn" href="https://a0935192828-yushufen.github.io/conic-origami/" target="_blank" rel="noopener" title="前往圓錐曲線摺紙互動教學網">📐 圓錐曲線摺紙 ↗</a>
       </nav>
     </div>
   </header>
@@ -1386,7 +1439,11 @@
           <div class="paper-picker">
             <span>色紙：</span>
             <select id="m1-color" onchange="setM1Color(this.value)">
-              <option value="orange">暖橘色紙</option>
+              <option value="orange">暖橘和紙</option>
+              <option value="green">嫩綠和紙</option>
+              <option value="pink">櫻粉和紙</option>
+              <option value="blue">晴空和紙</option>
+              <option value="violet">薰衣草和紙</option>
             </select>
           </div>
         </div>
@@ -1425,7 +1482,7 @@
 
             <div class="legend-bar">
               <span class="legend-item"><span id="m1-swatch" class="swatch" style="background:#ecc8a1;"></span>色紙正面</span>
-              <span class="legend-item"><span class="swatch" style="background:#faf7f0;"></span>紙背翻折面</span>
+              <span class="legend-item"><span id="m1-back-swatch" class="swatch" style="background:#faf7f0;"></span>紙背翻折面</span>
               <span class="legend-item"><span style="width:14px;border-top:2px dashed #5b6b7f;display:inline-block;"></span>摺痕</span>
               <span class="legend-item"><span style="width:14px;border-top:2.2px solid #c84b61;display:inline-block;"></span>正 <span class="math">△PAB</span></span>
             </div>
@@ -1463,6 +1520,7 @@
               <div id="m1-math" class="math-callout amber">
                 💡 <strong>幾何關鍵：</strong>垂直中線上的任意一點 <span class="math">P</span>，到 <span class="math">A</span> 與 <span class="math">B</span> 的距離必相等（<span class="math"><span class="overline">PA</span> = <span class="overline">PB</span></span>）。
               </div>
+              <button type="button" class="reveal-proof-btn" onclick="setTeachMode('theory')">💡 摺好了！點擊揭曉「為什麼是正三角形？」 ➜</button>
             </div>
           </div>
         </div>
@@ -1480,7 +1538,11 @@
           <div class="paper-picker">
             <span>色紙：</span>
             <select id="m2-color" onchange="setM2Color(this.value)">
-              <option value="amber">暖橘色紙</option>
+              <option value="amber">暖橘和紙</option>
+              <option value="green">嫩綠和紙</option>
+              <option value="pink">櫻粉和紙</option>
+              <option value="blue">晴空和紙</option>
+              <option value="violet">薰衣草和紙</option>
             </select>
           </div>
         </div>
@@ -1519,7 +1581,7 @@
 
             <div class="legend-bar">
               <span class="legend-item"><span id="m2-swatch" class="swatch" style="background:#ecc8a1;"></span>色紙正面</span>
-              <span class="legend-item"><span class="swatch" style="background:#faf7f0;"></span>紙背翻折面</span>
+              <span class="legend-item"><span id="m2-back-swatch" class="swatch" style="background:#faf7f0;"></span>紙背翻折面</span>
               <span class="legend-item"><span style="width:14px;border-top:2px dashed #5b6b7f;display:inline-block;"></span>摺痕</span>
               <span class="legend-item"><span style="width:14px;border-top:2.2px solid #c84b61;display:inline-block;"></span>最大正 <span class="math">△ABC</span></span>
             </div>
@@ -1557,6 +1619,7 @@
               <div id="m2-math" class="math-callout">
                 💡 <strong>摺紙原理預告：</strong>垂直中線提供長度 <span class="math">1</span> 的股，配合正方形邊長 <span class="math">2</span>，即可不靠量角器構造出 <span class="math">1 : <span class="sqrt">√<span class="sqrt-over">3</span></span> : 2</span> 的 <span class="math">60°</span> 角！
               </div>
+              <button type="button" class="reveal-proof-btn" onclick="setTeachMode('theory')">💡 摺好了！點擊揭曉「15° 最大正△幾何原理」 ➜</button>
             </div>
           </div>
         </div>
@@ -1665,12 +1728,12 @@
               <tr>
                 <td>正三角形邊長</td>
                 <td><span class="math">2</span></td>
-                <td class="highlight-win"><span class="math"><span class="frac"><span>2</span><span>cos 15°</span></span> = <span class="sqrt">√<span class="sqrt-over">6</span></span> + <span class="sqrt">√<span class="sqrt-over">2</span></span> ≈ 2.0706</span></td>
+                <td class="highlight-win"><span class="math"><span class="frac"><span>2</span><span>cos 15°</span></span> = 2(<span class="sqrt">√<span class="sqrt-over">6</span></span> - <span class="sqrt">√<span class="sqrt-over">2</span></span>) ≈ 2.0706</span></td>
               </tr>
               <tr>
                 <td>正三角形面積</td>
                 <td><span class="math"><span class="frac"><span><span class="sqrt">√<span class="sqrt-over">3</span></span></span><span>4</span></span> × 2² = <span class="sqrt">√<span class="sqrt-over">3</span></span> ≈ 1.7321</span></td>
-                <td class="highlight-win"><span class="math"><span class="frac"><span><span class="sqrt">√<span class="sqrt-over">3</span></span></span><span>cos²15°</span></span> = 8 - 4<span class="sqrt">√<span class="sqrt-over">3</span></span> ≈ 1.8564</span></td>
+                <td class="highlight-win"><span class="math"><span class="frac"><span><span class="sqrt">√<span class="sqrt-over">3</span></span></span><span>cos²15°</span></span> = 8<span class="sqrt">√<span class="sqrt-over">3</span></span> - 12 ≈ 1.8564</span></td>
               </tr>
               <tr>
                 <td>佔原正方形面積比例</td>
@@ -1699,7 +1762,11 @@
           <div class="paper-picker">
             <span>色紙：</span>
             <select id="m3-color" onchange="setM3Color(this.value)">
-              <option value="green">嫩綠色紙</option>
+              <option value="green">嫩綠和紙</option>
+              <option value="orange">暖橘和紙</option>
+              <option value="pink">櫻粉和紙</option>
+              <option value="blue">晴空和紙</option>
+              <option value="violet">薰衣草和紙</option>
             </select>
           </div>
         </div>
@@ -1736,7 +1803,7 @@
 
             <div class="legend-bar">
               <span class="legend-item"><span id="m3-swatch" class="swatch" style="background:#aed6b8;"></span>色紙正面</span>
-              <span class="legend-item"><span class="swatch" style="background:#f4f9f5;"></span>紙背翻折面</span>
+              <span class="legend-item"><span id="m3-back-swatch" class="swatch" style="background:#f4f9f5;"></span>紙背翻折面</span>
               <span class="legend-item"><span style="width:14px;border-top:2px dashed #5b6b7f;display:inline-block;"></span>摺痕</span>
               <span class="legend-item"><span style="width:14px;border-top:2.2px solid #2d8a68;display:inline-block;"></span>最大正六邊形</span>
             </div>
@@ -1773,13 +1840,14 @@
               <div id="m3-math" class="math-callout emerald">
                 💡 <strong>先備知識連結：</strong>正六邊形由 6 個全等正三角形組成；而邊長為 <span class="math">1</span> 的 <span class="math">1/4</span> 小正方形內接最大正△邊長為 <span class="math">1 / cos 15° = √6 - √2</span>，剛好等於邊長 <span class="math">2</span> 大正方形內接最大正六邊形的邊長！
               </div>
+              <button type="button" class="reveal-proof-btn" onclick="setTeachMode('theory')">💡 摺好了！點擊揭曉「最大正六邊形極值證明」 ➜</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 幾何極值證明卡（對應教材圖 a、圖 b） -->
-      <div class="card" style="margin-top:20px;">
+      <div id="m3-proof-card" class="card" style="margin-top:20px;">
         <div class="card-header header-m3">
           <div>
             <span class="badge-pill">延伸證明 · 三角函數極值法（對照教材「在正方形紙中摺正三角形」）</span>
@@ -2485,34 +2553,45 @@
     }
 
     /* ==================== 3. 分頁 1：方法一（底邊正△）模擬器 ==================== */
-    const m1Themes = {
+    let teachMode = 'theory'; // 'pure'（先純摺法，無劇透） | 'theory'（完整原理與幾何證明）
+
+    const SHARED_WASHI_THEMES = {
       orange: { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' },
-      yellow: { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' },
-      pink:   { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' }
+      amber:  { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' },
+      green:  { front: '#aed6b8', back: '#f4f9f5', border: '#357a50' },
+      pink:   { front: '#f1c2cc', back: '#fdf6f8', border: '#b34b66' },
+      blue:   { front: '#b4d2ec', back: '#f4f8fc', border: '#336799' },
+      violet: { front: '#cfc1e8', back: '#f7f5fc', border: '#664ca3' }
     };
+
+    const m1Themes = SHARED_WASHI_THEMES;
 
     const m1StepsData = {
       1: {
         badge: '步驟 1 / 4：對摺找出垂直中線',
         title: '步驟 1：對摺找出垂直中線',
+        pureDesc: '把正方形色紙的「左邊」和「右邊」整齊對齊對摺，壓出中間這條垂直中線後再展開。',
         desc: '設正方形色紙邊長為 2，底邊兩頂點記為 A、B。將左右兩邊對齊對摺並展開，壓出一條垂直中線，交底邊於中點 C，此時 AC = CB = 1。',
         math: '💡 幾何關鍵：垂直中線上的任意一點 P，到 A 與 B 的距離必相等（PA = PB）。'
       },
       2: {
         badge: '步驟 2 / 4：頂點 A 摺向垂直中線 P 點',
         title: '步驟 2：固定頂點 B，將頂點 A 摺向垂直中線上的 P 點',
+        pureDesc: '手指按住右下角 B 不動，把左下角 A 往右上方翻摺，讓 A 剛好落在中間那條垂直中線上（記為點 P），壓實這條斜摺痕！',
         desc: '固定右下頂點 B 不動，將左下頂點 A 向內翻摺，使 A 精準落在垂直中線上的 P 點。因摺疊不改變線段長度，故 PB = AB = 2！',
         math: '💡 摺疊保長：頂點 A 移至 P 點後，線段 PB 的長度即原本的底邊長 AB = 2。'
       },
       3: {
         badge: '步驟 3 / 4：對稱摺並向後收摺成正△',
         title: '步驟 3：展開並對稱摺出 PA，再將兩側與上方多餘紙翼向後收摺',
+        pureDesc: '把剛才翻過來的紙展開，換按住左下角 A 不動、把右下角 B 摺到同一個點 P 壓出另一條斜痕；最後沿兩條斜痕把多餘的紙向後收折，正三角形就完成囉！',
         desc: '展開左翼並以同樣方式固定 A 將 B 摺向 P 點，壓出摺痕 PA；最後沿 PA、PB 將左右兩側與上方多餘色紙向後收摺，即完成正 △PAB！',
         math: '★ 完工驗證：三邊長 PA = PB = AB = 2，三內角皆為 60°，為完全對稱之正三角形。'
       },
       4: {
         badge: '步驟 4 / 4：畢氏定理與 1 : √3 : 2 幾何驗證',
         title: '步驟 4：幾何原理驗證（直角 △PCB）',
+        pureDesc: '已經摺好正三角形囉！用直尺或量角器量量看三條邊是不是一樣長、三個角是不是都相等？想看數學證明可點下方按鈕！',
         desc: '觀察右半部的直角 △PCB：底股 CB = 1、斜邊 PB = 2，由畢氏定理求得高 PC = √(2² - 1²) = √3，因此 △PCB 為 1 : √3 : 2 特殊直角三角形，∠PBC = 60°！',
         math: '📐 面積計算：底邊 AB = 2，高 PC = √3，故正 △PAB 面積 = ½ × 2 × √3 = √3 ≈ 1.732。'
       }
@@ -2521,8 +2600,11 @@
     const m1State = { step: 1, progress: 1, playing: false, raf: null, color: 'orange', autoChain: false, chainTimer: null };
 
     function setM1Color(val) {
+      if (!m1Themes[val]) return;
       m1State.color = val;
       document.getElementById('m1-swatch').style.background = m1Themes[val].front;
+      const backSw = document.getElementById('m1-back-swatch');
+      if (backSw) backSw.style.background = m1Themes[val].back;
       renderM1();
     }
 
@@ -2530,7 +2612,7 @@
       const info = m1StepsData[m1State.step];
       document.getElementById('m1-step-badge').textContent = info.badge;
       document.getElementById('m1-title').textContent = info.title;
-      document.getElementById('m1-desc').textContent = info.desc;
+      document.getElementById('m1-desc').textContent = teachMode === 'pure' ? info.pureDesc : info.desc;
       document.getElementById('m1-math').textContent = info.math;
       for (let i = 1; i <= 4; i++) {
         const b = document.getElementById(`m1-btn-${i}`);
@@ -2542,8 +2624,6 @@
       stopM1Play();
       m1State.step = step;
       m1State.autoChain = autoChain;
-      // 統一使用橘色色紙
-      setM1Color('orange');
       document.getElementById('m1-color').value = m1State.color;
       updateM1UI();
 
@@ -2798,34 +2878,34 @@
     }
 
     /* ==================== 4. 分頁 2：方法二（最大正△）模擬器 ==================== */
-    const m2Themes = {
-      amber:  { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' },
-      pink:   { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' },
-      violet: { front: '#ecc8a1', back: '#faf7f0', border: '#a6632c' }
-    };
+    const m2Themes = SHARED_WASHI_THEMES;
 
     const m2StepsData = {
       1: {
         badge: '步驟 1 / 4：對摺水平與垂直中線',
         title: '步驟 1：對摺找出水平與垂直中線',
+        pureDesc: '把正方形色紙「上下對摺」展開壓出水平中線，再「左右對摺」展開壓出垂直中線，形成十字折痕。',
         desc: '設正方形邊長為 2。先上下對摺並展開壓出水平中線作為對稱參考，再左右對摺壓出垂直中線（距左邊界距離為 1）。',
         math: '💡 摺紙原理預告：垂直中線提供長度 1 的股，配合正方形邊長 2，即可構造出 1 : √3 : 2 的 60° 角！'
       },
       2: {
         badge: '步驟 2 / 4：構造 60° 與 θ = 15° 角',
         title: '步驟 2：固定左下頂點 A，將左上頂點 B 摺向垂直中線上的 P 點',
+        pureDesc: '按住左下角 A 不動，把左上角 B 往右邊翻摺，讓 B 剛好落在中間的垂直中線上（P 點），壓出斜摺痕！',
         desc: '在直角 △APC 中，斜邊 AP = AB = 2、底股 AC = 1，得出高 PC = √3 與 ∠PAC = 60°。因 ∠A = 90°，摺線平分剩餘 30°，壓出 θ = 15° 摺痕！',
         math: '💡 角度推導：θ + θ + 60° = 90° ⇒ 2θ = 30° ⇒ θ = 15°。'
       },
       3: {
         badge: '步驟 3 / 4：對稱摺出下側 α = 15°',
         title: '步驟 3：以相同 15° 角對稱向內摺出下側邊 AB',
+        pureDesc: '把剛才的左邊展開，同樣按住左下角 A 不動，換把「右下角」往上翻摺到水平中線上（Q 點），壓出另一條對稱的斜摺痕！',
         desc: '展開左翼（保留剛壓出的 15° 摺痕），固定左下頂點 A，將底邊向上翻摺使右下頂點落在水平中線 Q 點，壓出另一條夾角 α = 15° 的摺痕！',
         math: '💡 核心夾角：兩條 15° 摺痕之間的夾角為 90° - 15° - 15° = 60°，正是最大正三角形的第一個內角！'
       },
       4: {
         badge: '步驟 4 / 4：收摺完成最大內接正 △ABC',
         title: '步驟 4：沿兩條 15° 摺痕向內收摺，並收齊右上多餘紙翼',
+        pureDesc: '同時沿著剛才壓出的兩條斜摺痕把左側與下方紙翼向內收摺，再把右上角多出來的三角形往後收齊，一個比方法一更大的正三角形就完成囉！',
         desc: '同時沿左右兩側 15° 摺痕向內收摺，並將右上方多餘三角形沿 BC 邊向後折齊，即完成正方形中面積最大的正 △ABC！',
         math: '★ 完工規格：邊長 x = 2 / cos(15°) ≈ 2.071，面積 = √3 / cos²(15°) ≈ 1.856（佔原正方形 46.41%）。'
       }
@@ -2834,8 +2914,11 @@
     const m2State = { step: 1, progress: 1, playing: false, raf: null, color: 'amber', autoChain: false, chainTimer: null };
 
     function setM2Color(val) {
+      if (!m2Themes[val]) return;
       m2State.color = val;
       document.getElementById('m2-swatch').style.background = m2Themes[val].front;
+      const backSw = document.getElementById('m2-back-swatch');
+      if (backSw) backSw.style.background = m2Themes[val].back;
       renderM2();
     }
 
@@ -2843,7 +2926,7 @@
       const info = m2StepsData[m2State.step];
       document.getElementById('m2-step-badge').textContent = info.badge;
       document.getElementById('m2-title').textContent = info.title;
-      document.getElementById('m2-desc').textContent = info.desc;
+      document.getElementById('m2-desc').textContent = teachMode === 'pure' ? info.pureDesc : info.desc;
       document.getElementById('m2-math').textContent = info.math;
       for (let i = 1; i <= 4; i++) {
         const b = document.getElementById(`m2-btn-${i}`);
@@ -2855,7 +2938,6 @@
       stopM2Play();
       m2State.step = step;
       m2State.autoChain = autoChain;
-      setM2Color('amber');
       document.getElementById('m2-color').value = m2State.color;
       updateM2UI();
 
@@ -3762,34 +3844,34 @@
     }
 
     /* ==================== 4B. 延伸課程：最大正六邊形模擬器 ==================== */
-    const m3Themes = {
-      orange: { front: '#aed6b8', back: '#f4f9f5', border: '#357a50' },
-      yellow: { front: '#aed6b8', back: '#f4f9f5', border: '#357a50' },
-      green:  { front: '#aed6b8', back: '#f4f9f5', border: '#357a50' }
-    };
+    const m3Themes = SHARED_WASHI_THEMES;
 
     const m3StepsData = {
       1: {
         badge: '步驟 1 / 4：先將正方形分成四個小正方形',
         title: '步驟 1：先將正方形分成四個小正方形',
+        pureDesc: '把正方形色紙左右、上下各對摺一次再展開，壓出十字折痕，把色紙平分成四格小正方形並找出中心點 O。',
         desc: '設大正方形邊長為 2，先左右、上下各對摺一次並展開，壓出十字中線，找出中心點 O，同時將大正方形分成 4 個邊長為 1 的 1/4 小正方形。',
         math: '💡 先備知識連結：邊長 1 的 1/4 小正方形內接最大正△邊長為 1 / cos(15°) = √6 - √2 ≈ 1.035，剛好等於邊長 2 大正方形內接最大正六邊形的邊長！'
       },
       2: {
         badge: '步驟 2 / 4：將正方形沿對角線對摺成 △',
         title: '步驟 2：將正方形沿對角線對摺成等腰直角 △',
+        pureDesc: '把正方形沿對角線對摺，讓左下角與右上角完全重疊，折成一個大三角形。',
         desc: '沿著左上到右下的對角線對摺，使左下角疊合到右上角。此時中心 O 位在斜邊中點，而直角處剛好包含一個完整的 1/4 小正方形（虛線格）。',
         math: '💡 對稱對齊：對角線（45°）將成為正六邊形的對稱軸，並直接把兩側 60° 扇區摺到同一側，為接下來「複製 6 個正△」做好準備！'
       },
       3: {
         badge: '步驟 3 / 4：再從 1/4 的正方形中摺最大正 △',
         title: '步驟 3：在 1/4 小正方形中摺出最大正 △（先備知識）',
+        pureDesc: '以斜邊中點 O 為頂點，照前面「最大正△」的摺法把左右兩側紙翼往內折進來，讓三層剛好重疊成一個正三角形！',
         desc: '以斜邊中點 O 為頂點，套用「方法二（15° 最大正△）」的先備知識，將左右兩側多餘紙翼沿著與中線夾 15° 的兩條摺線向內摺疊，壓出頂角 60° 的最大正△！',
         math: '💡 角度巧合：對角線為 135° / -45°，兩條摺線分別在 75° 與 15°，左右兩翼剛好各是 60°（135°-75°=60°、15°-(-45°)=60°），摺進來後完全重疊在正△上！'
       },
       4: {
         badge: '步驟 4 / 4：利用此最大正 △ 再去摺其餘 5 個正 △',
         title: '步驟 4：壓出外邊界並攤開，完成最大正六邊形',
+        pureDesc: '沿著剛才正三角形的底邊把多出來的角往內摺出邊界並壓實，最後把整張紙完全攤開——神奇的最大正六邊形就出現了！',
         desc: '先沿著正△的底邊將右上多餘角向內折出外邊界（圖 7），再將全部紙張攤開（圖 8）。因前面對摺疊合了 6 層，攤開後即同時完成 6 個全等正△組成的最大正六邊形！',
         math: '★ 完工規格：正六邊形邊長 R = 1 / cos(15°) = √6 - √2 ≈ 1.035（約為大正方形邊長的 51.76%），面積佔大正方形約 69.62%！'
       }
@@ -3798,8 +3880,11 @@
     const m3State = { step: 1, progress: 1, playing: false, raf: null, color: 'green', autoChain: false, chainTimer: null };
 
     function setM3Color(val) {
+      if (!m3Themes[val]) return;
       m3State.color = val;
       document.getElementById('m3-swatch').style.background = m3Themes[val].front;
+      const backSw = document.getElementById('m3-back-swatch');
+      if (backSw) backSw.style.background = m3Themes[val].back;
       renderM3();
     }
 
@@ -3807,7 +3892,7 @@
       const info = m3StepsData[m3State.step];
       document.getElementById('m3-step-badge').textContent = info.badge;
       document.getElementById('m3-title').textContent = info.title;
-      document.getElementById('m3-desc').textContent = info.desc;
+      document.getElementById('m3-desc').textContent = teachMode === 'pure' ? info.pureDesc : info.desc;
       document.getElementById('m3-math').textContent = info.math;
       for (let i = 1; i <= 4; i++) {
         const b = document.getElementById(`m3-btn-${i}`);
@@ -3820,7 +3905,6 @@
       m3State.step = step;
       m3State.autoChain = autoChain;
       m3State.progress = autoPlay ? 0 : 1;
-      setM3Color('green');
       document.getElementById('m3-color').value = m3State.color;
       updateM3UI();
 
@@ -4197,7 +4281,32 @@
       canvas.addEventListener('pointercancel', stopDrag);
     }
 
+    function setTeachMode(mode) {
+      teachMode = mode === 'pure' ? 'pure' : 'theory';
+      const isPure = teachMode === 'pure';
+      document.body.classList.toggle('pure-fold-mode', isPure);
+      const btn = document.getElementById('teach-mode-btn');
+      if (btn) {
+        btn.textContent = isPure ? '✋ 模式：純摺法（不劇透）' : '💡 模式：完整原理';
+        btn.className = isPure ? 'teach-mode-btn pure-on' : 'teach-mode-btn theory-on';
+      }
+      ['m1-show-notes', 'm2-show-notes', 'm3-show-notes'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = !isPure;
+      });
+      updateM1UI(); renderM1();
+      updateM2UI(); renderM2();
+      updateM3UI(); renderM3();
+    }
+
+    function toggleTeachMode() {
+      setTeachMode(teachMode === 'pure' ? 'theory' : 'pure');
+    }
+
     window.onload = function () {
+      setM1Color('orange');
+      setM2Color('amber');
+      setM3Color('green');
       selectM1Step(1, true, true);
       updateM2UI();
       renderM2();
